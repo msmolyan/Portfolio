@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Мария Смольянова — персональный сайт-портфолио">
+<title>Мария Смольянова | Портфолио</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232c3c54'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' font-family='system-ui,sans-serif' font-weight='bold' fill='%23a9f2c1'%3E%D0%9C%3C/text%3E%3C/svg%3E">
+<style>
+/* Общие стили и доступность */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+img,svg{max-width:100%}
+section{scroll-margin-top:85px}
+.wrap{width:min(1100px,calc(100% - 48px));margin:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.navlinks a:hover,.textlink:hover{text-decoration:underline}
+.pill{display:inline-block;padding:6px 13px;border:1px solid var(--line);border-radius:99px;font-size:13px;transition:border-color .2s ease}
+.pill:hover{border-color:var(--accent)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:12px 19px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font-weight:650;transition:transform .2s ease,border-color .2s ease}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;display:block}
+.project[hidden]{display:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:7px 14px;transition:all .2s ease}
+.filters button:hover{color:var(--ink);border-color:var(--muted)}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}
+.foot{padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 32px)}
+  .navlinks{gap:12px;font-size:13px}
+  .nav{gap:12px}
+  .btn{padding:11px 15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Визуальная тема */
+:root{--bg:#0d111c;--surface:#171e2d;--ink:#f1f5ff;--muted:#a9b4ca;--line:#2c384e;--accent:#a9f2c1;--onaccent:#10241b;--soft:#202e40}
+:root.alternate{--bg:#edf2f7;--surface:#ffffff;--ink:#17243a;--muted:#4c5d72;--line:#ccd7e3;--accent:#137348;--onaccent:#ffffff;--soft:#e0ebf4}
+body{background:radial-gradient(ellipse at 85% 0%,var(--soft),transparent 45%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif;transition:background-color .25s ease,color .25s ease}
+header{padding:20px 0}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:17px}
+.logo span{color:var(--accent)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:24px 0 36px}
+.tile{border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:30px;overflow:hidden;transition:border-color .25s ease,background-color .25s ease}
+.tile:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.intro{grid-column:span 8;min-height:335px;display:flex;flex-direction:column;justify-content:space-between}
+.intro h1{font-size:clamp(34px,5.2vw,60px);letter-spacing:-.045em;line-height:1.06;margin:20px 0}
+.intro h1 span{color:var(--accent)}
+.intro p{max-width:570px;color:var(--muted);font-size:17px}
+.profile{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;background:var(--soft)}
+.avatar{border:1px solid var(--line);background:var(--bg);border-radius:50%;width:116px;height:116px;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--accent);letter-spacing:-.04em}
+.profile h2{font-size:26px;margin:16px 0 4px;line-height:1.2}
+.status{color:var(--accent);font-size:13px;font-weight:750;margin-bottom:0}
+.about{grid-column:span 7}
+.skills{grid-column:span 5}
+.wide{grid-column:1/-1}
+.tile h2{font-size:26px;letter-spacing:-.035em;margin:10px 0 14px}
+.edu-box{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.edu-box strong{display:block;font-size:15px;margin-bottom:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.project{border:1px solid var(--line);background:var(--bg);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.art{height:150px;background:#1f4542;color:#acf4ce;position:relative;display:grid;place-items:center}
+.art02{background:#393253;color:#d7c3ff}
+.art svg{width:104px}
+.art span{position:absolute;bottom:12px;left:15px;font-size:11px;font-weight:750;letter-spacing:.12em}
+.projectbody{padding:22px;display:flex;flex-direction:column;flex:1}
+.projectbody h3{margin:8px 0 10px;font-size:21px;letter-spacing:-.02em}
+.projectbody p{font-size:15px;color:var(--muted);margin:0 0 14px}
+.tech{font-size:13px!important;color:var(--accent)!important;font-weight:600;margin-top:auto!important;margin-bottom:0!important}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.contact p{margin:0}
+.pill{background:var(--bg)}
+.copy-toast{font-size:13px;color:var(--accent);font-weight:600;opacity:0;transition:opacity .2s ease}
+.copy-toast.show{opacity:1}
+@media(max-width:850px){
+  .intro,.profile,.about,.skills{grid-column:1/-1}
+  .profile{min-height:240px}
+  .tile{padding:24px}
+  .intro{min-height:290px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span>◈</span> МАРИЯ / ПОРТФОЛИО</a>
+    <nav class="navlinks" aria-label="Основная навигация">
+      <a href="#about">О себе</a>
+      <a href="#skills">Навыки</a>
+      <a href="#projects">Опыт и обучение</a>
+      <a href="#contact">Контакты</a>
+      <button id="theme" class="btn" type="button" aria-pressed="false">◐ Сменить тему</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="bento">
+    <section class="tile intro">
+      <div>
+        <span class="pill status">● Открыта к проектам</span>
+        <h1>Мария<br><span>Смольянова.</span></h1>
+        <p>Специалист с педагогическим образованием и практическим опытом ведения цифровых площадок. Развиваюсь в сфере современных технологий и открыта к новым задачам.</p>
+      </div>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">Опыт и обучение ↓</a>
+        <a class="btn" href="#contact">Написать мне ↗</a>
+      </div>
+    </section>
+
+    <aside class="tile profile">
+      <div class="avatar" aria-label="Инициалы профиля">МС</div>
+      <div>
+        <h2>Смольянова Мария</h2>
+        <span class="muted">Дефектология · Цифровой контент · IT-обучение</span>
+        <p class="status">● Открыта к проектам</p>
+      </div>
+    </aside>
+
+    <section id="about" class="tile about">
+      <span class="eyebrow muted">01 / Обо мне</span>
+      <h2>Образование и подход</h2>
+      <p>Имею опыт информационного сопровождения образовательной организации: ведения официального сайта и социальных сетей детского сада, подготовки материалов и работы с документацией.</p>
+      <div class="edu-box">
+        <span class="eyebrow muted" style="margin-bottom:4px">Высшее образование</span>
+        <strong>ВКГУ им. С. Аманжолова</strong>
+        <span class="muted">Специальность: Дефектология</span>
+      </div>
+    </section>
+
+    <section id="skills" class="tile skills">
+      <span class="eyebrow muted">02 / Компетенции</span>
+      <h2>Навыки и инструменты</h2>
+      <p class="muted" style="font-size:14px;margin-top:0">Инструменты, которые я применяю в ежедневной работе и обучении:</p>
+      <div class="tags">
+        <span class="pill">Microsoft Office</span>
+        <span class="pill">Ведение сайта</span>
+        <span class="pill">Instagram (SMM)</span>
+        <span class="pill">Контент-менеджмент</span>
+        <span class="pill">Дефектология</span>
+        <span class="pill">Работа с документами</span>
+      </div>
+    </section>
+
+    <section id="projects" class="tile wide">
+      <span class="eyebrow muted">03 / Портфолио</span>
+      <h2>Проекты и обучение</h2>
+      <div class="filters" aria-label="Фильтр карточек">
+        <button data-filter="all" aria-pressed="true">Все направления</button>
+        <button data-filter="education" aria-pressed="false">Обучение</button>
+        <button data-filter="digital" aria-pressed="false">Контент и сайты</button>
+      </div>
+      <div class="grid">
+        <article class="project" data-category="education">
+          <div class="art art01" aria-hidden="true">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 32 60 16l38 16-38 16-38-16Z"/>
+              <path d="M34 38v16c0 6 12 11 26 11s26-5 26-11V38"/>
+              <path d="M98 32v20"/>
+            </svg>
+            <span>01 / ОБУЧЕНИЕ</span>
+          </div>
+          <div class="projectbody">
+            <span class="eyebrow muted">Образовательный трек</span>
+            <h3>Обучение в Tomorrow School</h3>
+            <p>Освоение современных цифровых и IT-навыков на практике, решение прикладных задач и развитие системного подхода к работе с технологиями.</p>
+            <p class="tech">Цифровые навыки · Саморазвитие · Практика</p>
+          </div>
+        </article>
+
+        <article class="project" data-category="digital">
+          <div class="art art02" aria-hidden="true">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="20" y="16" width="80" height="48" rx="8"/>
+              <path d="M20 28h80M32 40h28M32 50h46"/>
+              <circle cx="82" cy="45" r="6"/>
+            </svg>
+            <span>02 / САЙТ И СОЦСЕТИ</span>
+          </div>
+          <div class="projectbody">
+            <span class="eyebrow muted">Практический опыт</span>
+            <h3>Сайт и Instagram детского сада</h3>
+            <p>Администрирование и наполнение официального сайта дошкольного учреждения, ведение аккаунта в Instagram, публикация новостей и оформление материалов.</p>
+            <p class="tech">Ведение сайта · Instagram · Microsoft Office</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="tile wide contact">
+      <div>
+        <span class="eyebrow muted">04 / Контакты</span>
+        <h2>Открыта к предложениям</h2>
+        <p class="muted">Свяжитесь со мной по электронной почте для обсуждения проектов и сотрудничества.</p>
+      </div>
+      <div class="buttons" style="align-items:center">
+        <a class="btn primary" href="mailto:mari.smolyanova.92@mail.ru">mari.smolyanova.92@mail.ru ↗</a>
+        <button class="btn" id="copyEmail" type="button" data-email="mari.smolyanova.92@mail.ru">Скопировать почту</button>
+        <span class="copy-toast" id="copyToast" role="status" aria-live="polite">Скопировано!</span>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>© <span data-year>2026</span> Смольянова Мария</span>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</main>
+
+<script>
+// Фильтрация карточек
+document.querySelectorAll('[data-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    document.querySelectorAll('[data-category]').forEach(card => {
+      card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
+    });
+  });
+});
+
+// Переключатель темы с сохранением выбора
+const themeButton = document.querySelector('#theme');
+const savedTheme = localStorage.getItem('portfolio-theme');
+if (savedTheme === 'alternate') {
+  document.documentElement.classList.add('alternate');
+  if (themeButton) {
+    themeButton.setAttribute('aria-pressed', 'true');
+    themeButton.textContent = '◐ Тёмная тема';
+  }
+}
+
+if (themeButton) {
+  themeButton.addEventListener('click', () => {
+    const active = document.documentElement.classList.toggle('alternate');
+    themeButton.setAttribute('aria-pressed', String(active));
+    themeButton.textContent = active ? '◐ Тёмная тема' : '◐ Светлая тема';
+    localStorage.setItem('portfolio-theme', active ? 'alternate' : 'default');
+  });
+}
+
+// Копирование email в буфер обмена
+const copyBtn = document.querySelector('#copyEmail');
+const copyToast = document.querySelector('#copyToast');
+if (copyBtn && copyToast) {
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.email);
+      copyToast.classList.add('show');
+      setTimeout(() => copyToast.classList.remove('show'), 2200);
+    } catch (e) {
+      window.location.href = 'mailto:' + copyBtn.dataset.email;
+    }
+  });
+}
+
+// Актуальный год в подвале
+document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+</script>
+</body>
+</html>
